@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistem Operasi - Materi</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #1a1a1a; /* Dark gray background */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.05),
+          rgba(255,255,255,0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+      color: #e0e0e0; /* Light gray text */
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      animation: slideDown 1s ease-out;
+      border-bottom: 2px solid #333;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #333; /* Dark gray */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+      border: 1px solid #555;
+      transition: all 0.3s ease;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px;
+      background-color: #2d2d2d; /* Dark card background */
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+      border: 1px solid #444;
+    }
+
+    h1, h2 {
+      color: #ffffff; /* White headings */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #cccccc; /* Light gray text */
+    }
+
+    section ul {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+
+    section ul li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s ease-out;
+      color: #cccccc;
+    }
+
+    section h2 {
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .book-link {
+      text-align: center;
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .book-link a {
+      background-color: #444;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s;
+      border: 1px solid #666;
+    }
+
+    .book-link a:hover {
+      background-color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000000;
+      color: #fff;
+      animation: slideUp 1s ease-out;
+      border-top: 1px solid #333;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #b0b0b0; /* Light gray hover */
+    }
+
+    nav .cta:hover {
+      background-color: #555;
+      transform: scale(1.05);
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya tambahan untuk materi sistem operasi */
+    .materi-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .materi-card {
+      background-color: #3a3a3a; /* Dark card background */
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      border-left: 4px solid #666;
+      transition: transform 0.3s ease;
+    }
+
+    .materi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .code-example {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      border: 1px solid #444;
+    }
+
+    .visualization {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #2a2a2a;
+      border-radius: 8px;
+      border: 1px solid #444;
+    }
+
+    .node {
+      width: 50px;
+      height: 50px;
+      background-color: #555;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 10px;
+      font-weight: bold;
+      border: 2px solid #777;
+    }
+
+    .arrow {
+      align-self: center;
+      font-size: 24px;
+      color: #888;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background-color: #3a3a3a;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 12px;
+      text-align: left;
+      color: #e0e0e0;
+    }
+
+    th {
+      background-color: #444;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #2d2d2d;
+    }
+
+    /* OS Layer Styles */
+    .os-layer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .layer {
+      width: 80%;
+      padding: 15px;
+      margin: 5px 0;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      border: 1px solid #555;
+    }
+
+    .application { background-color: #2d4d2d; color: #90ee90; }
+    .system-call { background-color: #2d3d4d; color: #87ceeb; }
+    .kernel { background-color: #4d2d2d; color: #ff7f7f; }
+    .hardware { background-color: #3d2d4d; color: #dda0dd; }
+
+    /* Process Visualization */
+    .process-visualization {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .process-box {
+      width: 120px;
+      height: 120px;
+      background-color: #444;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin: 10px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #666;
+    }
+
+    .process-box span {
+      font-size: 0.9em;
+      margin-top: 5px;
+      color: #cccccc;
+    }
+
+    /* Memory Visualization */
+    .memory-visualization {
+      display: flex;
+      height: 200px;
+      margin: 20px 0;
+      border: 2px solid #555;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .memory-segment {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .kernel-space { background-color: #5d2d2d; flex: 1; }
+    .user-space { background-color: #2d4d5d; flex: 3; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .visualization {
+        flex-wrap: wrap;
+      }
+      
+      .process-visualization {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Sistem Operasi</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="tugas.html" class="cta">Kerjakan Tugas</a>
+    </nav>
+  </header>
+  
+  <section id="materi">
+    <div class="materi-container">
+      <h1>Materi Pembelajaran Sistem Operasi</h1>
+      <p>Sistem operasi adalah perangkat lunak sistem yang mengelola perangkat keras komputer dan menyediakan layanan untuk aplikasi perangkat lunak. Sistem operasi bertindak sebagai perantara antara pengguna komputer dan perangkat keras komputer.</p>
+      
+      <div class="materi-card">
+        <h2>1. Konsep Dasar Sistem Operasi</h2>
+        <p>Sistem operasi memiliki fungsi utama sebagai manajer sumber daya komputer yang mengoptimalkan penggunaan CPU, memori, perangkat I/O, dan sumber daya lainnya.</p>
+        <ul>
+          <li><strong>Interface:</strong> Menyediakan antarmuka antara pengguna dan perangkat keras</li>
+          <li><strong>Resource Manager:</strong> Mengelola alokasi sumber daya sistem</li>
+          <li><strong>Coordinator:</strong> Mengkoordinasi eksekusi program dan operasi I/O</li>
+          <li><strong>Security:</strong> Melindungi sistem dari akses tidak sah</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>2. Arsitektur Sistem Operasi</h2>
+        <p>Sistem operasi modern umumnya memiliki arsitektur berlapis yang terdiri dari beberapa komponen utama:</p>
+        
+        <div class="os-layer">
+          <div class="layer application">Aplikasi Pengguna</div>
+          <div class="layer system-call">Antarmuka Sistem (System Calls)</div>
+          <div class="layer kernel">Kernel Sistem Operasi</div>
+          <div class="layer hardware">Perangkat Keras (Hardware)</div>
+        </div>
+        
+        <div class="code-example">
+          // Contoh system call dalam bahasa C<br>
+          #include &lt;stdio.h&gt;<br>
+          #include &lt;unistd.h&gt;<br>
+          <br>
+          int main() {<br>
+          &nbsp;&nbsp;// System call untuk membuat direktori<br>
+          &nbsp;&nbsp;mkdir("folder_baru", 0755);<br>
+          &nbsp;&nbsp;return 0;<br>
+          }
+        </div>
+        
+        <p><strong>Jenis Kernel:</strong></p>
+        <ul>
+          <li><strong>Monolithic Kernel:</strong> Semua layanan sistem operasi berjalan di ruang kernel</li>
+          <li><strong>Microkernel:</strong> Hanya fungsi-fungsi esensial yang berjalan di ruang kernel</li>
+          <li><strong>Hybrid Kernel:</strong> Kombinasi antara monolithic dan microkernel</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>3. Manajemen Proses</h2>
+        <p>Proses adalah program yang sedang dieksekusi. Sistem operasi bertanggung jawab untuk membuat, menjadwalkan, dan mengakhiri proses.</p>
+        
+        <div class="process-visualization">
+          <div class="process-box">
+            <div>New</div>
+            <span>Proses baru dibuat</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="process-box">
+            <div>Ready</div>
+            <span>Menunggu eksekusi</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="process-box">
+            <div>Running</div>
+            <span>Sedang dieksekusi</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="process-box">
+            <div>Waiting</div>
+            <span>Menunggu event</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="process-box">
+            <div>Terminated</div>
+            <span>Selesai dieksekusi</span>
+          </div>
+        </div>
+
+        <p><strong>Algoritma Penjadwalan Proses:</strong></p>
+        <ul>
+          <li><strong>First-Come First-Served (FCFS):</strong> Proses dieksekusi berdasarkan urutan kedatangan</li>
+          <li><strong>Shortest Job First (SJF):</strong> Proses dengan waktu eksekusi terpendek diprioritaskan</li>
+          <li><strong>Round Robin (RR):</strong> Setiap proses mendapat waktu CPU (quantum) yang sama</li>
+          <li><strong>Priority Scheduling:</strong> Proses dengan prioritas tinggi dieksekusi lebih dulu</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>4. Manajemen Memori</h2>
+        <p>Sistem operasi mengelola alokasi memori untuk proses yang sedang berjalan dan memastikan isolasi antara proses.</p>
+        
+        <div class="memory-visualization">
+          <div class="memory-segment kernel-space">
+            <div>Kernel Space</div>
+            <div>(1 GB)</div>
+          </div>
+          <div class="memory-segment user-space">
+            <div>User Space</div>
+            <div>(3 GB)</div>
+          </div>
+        </div>
+
+        <p><strong>Teknik Alokasi Memori:</strong></p>
+        <ul>
+          <li><strong>Partisi Tetap:</strong> Memori dibagi menjadi partisi dengan ukuran tetap</li>
+          <li><strong>Partisi Dinamis:</strong> Memori dialokasikan sesuai kebutuhan proses</li>
+          <li><strong>Paging:</strong> Memori dibagi menjadi halaman dengan ukuran sama</li>
+          <li><strong>Segmentation:</strong> Memori dibagi menjadi segmen berdasarkan fungsi</li>
+        </ul>
+
+        <div class="code-example">
+          // Contoh alokasi memori dinamis dalam C<br>
+          #include &lt;stdlib.h&gt;<br>
+          <br>
+          int main() {<br>
+          &nbsp;&nbsp;// Alokasi memori untuk 10 integer<br>
+          &nbsp;&nbsp;int *arr = (int*)malloc(10 * sizeof(int));<br>
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;// Gunakan memori yang dialokasi<br>
+          &nbsp;&nbsp;for(int i = 0; i < 10; i++) {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;arr[i] = i * 2;<br>
+          &nbsp;&nbsp;}<br>
+          &nbsp;&nbsp;<br>
+          &nbsp;&nbsp;// Bebaskan memori setelah digunakan<br>
+          &nbsp;&nbsp;free(arr);<br>
+          &nbsp;&nbsp;return 0;<br>
+          }
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2>5. Sistem File</h2>
+        <p>Sistem file adalah metode untuk menyimpan dan mengorganisasi file di media penyimpanan.</p>
+        
+        <p><strong>Jenis Sistem File:</strong></p>
+        <ul>
+          <li><strong>FAT (File Allocation Table):</strong> Digunakan di Windows lama dan perangkat removable</li>
+          <li><strong>NTFS (New Technology File System):</strong> Sistem file modern Windows dengan fitur keamanan</li>
+          <li><strong>ext4 (Fourth Extended Filesystem):</strong> Sistem file default Linux</li>
+          <li><strong>APFS (Apple File System):</strong> Sistem file modern untuk perangkat Apple</li>
+        </ul>
+
+        <p><strong>Operasi File:</strong></p>
+        <ul>
+          <li><strong>Create:</strong> Membuat file baru</li>
+          <li><strong>Read:</strong> Membaca isi file</li>
+          <li><strong>Write:</strong> Menulis data ke file</li>
+          <li><strong>Delete:</strong> Menghapus file</li>
+          <li><strong>Seek:</strong> Memindahkan pointer file</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>6. Manajemen Perangkat I/O</h2>
+        <p>Sistem operasi mengelola komunikasi antara CPU dan perangkat input/output.</p>
+        
+        <p><strong>Teknik I/O:</strong></p>
+        <ul>
+          <li><strong>Programmed I/O:</strong> CPU menunggu hingga operasi I/O selesai</li>
+          <li><strong>Interrupt-driven I/O:</strong> CPU melanjutkan eksekusi dan mendapat interrupt saat I/O selesai</li>
+          <li><strong>Direct Memory Access (DMA):</strong> Perangkat I/O mengakses memori langsung tanpa melibatkan CPU</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>7. Keamanan dan Proteksi</h2>
+        <p>Sistem operasi menyediakan mekanisme untuk melindungi sistem dari akses tidak sah dan memastikan integritas data.</p>
+        
+        <p><strong>Mekanisme Keamanan:</strong></p>
+        <ul>
+          <li><strong>Authentication:</strong> Memverifikasi identitas pengguna</li>
+          <li><strong>Authorization:</strong> Menentukan hak akses pengguna</li>
+          <li><strong>Encryption:</strong> Mengenkripsi data sensitif</li>
+          <li><strong>Audit:</strong> Mencatat aktivitas sistem</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>8. Jenis-Jenis Sistem Operasi</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Jenis OS</th>
+                <th>Karakteristik</th>
+                <th>Contoh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Batch Operating System</td>
+                <td>Menjalankan job dalam batch tanpa interaksi pengguna</td>
+                <td>IBM OS/360</td>
+              </tr>
+              <tr>
+                <td>Time-Sharing OS</td>
+                <td>Banyak pengguna berbagi waktu CPU secara bergantian</td>
+                <td>UNIX</td>
+              </tr>
+              <tr>
+                <td>Distributed OS</td>
+                <td>Mengelola sekelompok komputer independen sebagai sistem terintegrasi</td>
+                <td>Plan9, Amoeba</td>
+              </tr>
+              <tr>
+                <td>Real-Time OS</td>
+                <td>Menjamin waktu respons untuk aplikasi kritis waktu</td>
+                <td>VxWorks, QNX</td>
+              </tr>
+              <tr>
+                <td>Embedded OS</td>
+                <td>Dirancang untuk perangkat embedded dengan sumber daya terbatas</td>
+                <td>Embedded Linux, FreeRTOS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2>9. Virtualisasi dan Cloud Computing</h2>
+        <p>Teknologi modern sistem operasi mencakup virtualisasi yang memungkinkan beberapa sistem operasi berjalan pada satu mesin fisik.</p>
+        
+        <p><strong>Jenis Virtualisasi:</strong></p>
+        <ul>
+          <li><strong>Full Virtualization:</strong> Meniru perangkat keras lengkap</li>
+          <li><strong>Para-virtualization:</strong> Sistem operasi tamu dimodifikasi untuk kinerja lebih baik</li>
+          <li><strong>Containerization:</strong> Mengisolasi aplikasi menggunakan kernel yang sama</li>
+        </ul>
+      </div>
+
+      <div class="book-link">
+        <a href="https://example.com/buku-sistem-operasi.pdf">Download Materi Lengkap (PDF)</a>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Gelen </p>
+  </footer>
+</body>
+</html>

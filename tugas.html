@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistem Operasi - Tugas</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #1a1a1a; /* Dark background */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.05),
+          rgba(255,255,255,0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+      color: #e0e0e0; /* Light text for dark background */
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2d2d2d; /* Dark gray */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+      border: 1px solid #444;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 0;
+      background-color: #2d2d2d; /* Dark gray */
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h1, h2 {
+      color: #ffffff; /* White for headings */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #e0e0e0;
+    }
+
+    section ul {
+      margin-top: 20px;
+      padding-left: 20px;
+    }
+
+    section ul li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s ease-out;
+      color: #e0e0e0;
+    }
+
+    section h2 {
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .task {
+      margin-bottom: 30px;
+      padding: 25px;
+      border: 2px solid #444;
+      border-radius: 8px;
+      background-color: #3a3a3a; /* Slightly lighter dark */
+      animation: fadeInUp 2.5s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .task:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .task h3 {
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+      border-bottom: 2px solid #555;
+      padding-bottom: 10px;
+    }
+
+    .task p {
+      margin-bottom: 15px;
+      color: #e0e0e0;
+    }
+
+    .task ol {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .task ol li {
+      margin-bottom: 8px;
+      padding-left: 10px;
+      color: #e0e0e0;
+    }
+
+    .task textarea {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1em;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      background-color: #2d2d2d;
+      color: #e0e0e0;
+    }
+
+    .task textarea:focus {
+      outline: none;
+      border-color: #777;
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    .task button {
+      background-color: #444;
+      color: #fff;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .task button:hover {
+      background-color: #555;
+      transform: translateY(-2px);
+    }
+
+    .difficulty {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .easy {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .medium {
+      background-color: #FF9800;
+      color: white;
+    }
+
+    .hard {
+      background-color: #F44336;
+      color: white;
+    }
+
+    .deadline {
+      color: #aaa;
+      font-style: italic;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    .code-area {
+      background-color: #1a1a1a;
+      color: #f8f9fa;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      border-left: 3px solid #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000000;
+      color: #aaa;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #aaa;
+    }
+
+    nav .cta:hover {
+      background-color: #3a3a3a;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Sistem Operasi</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="kuis.html" class="cta">Kerjakan Kuis</a>
+    </nav>
+  </header>
+  
+  <section id="tugas">
+    <h1>Tugas Pembelajaran Sistem Operasi</h1>
+    <p>Berikut adalah beberapa tugas untuk menguji pemahaman Anda terhadap materi Sistem Operasi yang telah dipelajari. Kerjakan tugas ini dengan baik dan kirimkan jawaban Anda melalui form yang disediakan.</p>
+    
+    <div class="task">
+      <h3>Tugas 1: Proses dan Thread <span class="difficulty easy">Mudah</span></h3>
+      <p>Buat program dalam bahasa pemrograman pilihan Anda yang mengimplementasikan:</p>
+      <ol>
+        <li>Proses dengan fork() atau CreateProcess()</li>
+        <li>Thread dengan pthread atau CreateThread()</li>
+        <li>Komunikasi antar proses menggunakan pipe atau shared memory</li>
+      </ol>
+      <p><strong>Kriteria Penilaian:</strong></p>
+      <ul>
+        <li>Kebenaran implementasi proses dan thread</li>
+        <li>Kelengkapan operasi dasar</li>
+        <li>Implementasi komunikasi antar proses</li>
+      </ul>
+      <div class="code-area">
+        // Contoh struktur untuk referensi<br>
+        #include &lt;stdio.h&gt;<br>
+        #include &lt;unistd.h&gt;<br>
+        <br>
+        int main() {<br>
+        &nbsp;&nbsp;pid_t pid = fork();<br>
+        &nbsp;&nbsp;if (pid == 0) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Child process<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printf("Child process\n");<br>
+        &nbsp;&nbsp;} else {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;// Parent process<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;printf("Parent process\n");<br>
+        &nbsp;&nbsp;}<br>
+        &nbsp;&nbsp;return 0;<br>
+        }
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 7 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 2: Penjadwalan Proses <span class="difficulty medium">Sedang</span></h3>
+      <p>Implementasikan algoritma penjadwalan proses berikut:</p>
+      <ol>
+        <li>First-Come, First-Served (FCFS)</li>
+        <li>Shortest Job First (SJF)</li>
+        <li>Round Robin (RR)</li>
+        <li>Priority Scheduling</li>
+      </ol>
+      <p><strong>Bonus:</strong> Bandingkan performa masing-masing algoritma dengan berbagai set data.</p>
+      <div class="code-area">
+        // Contoh struktur proses<br>
+        struct Process {<br>
+        &nbsp;&nbsp;int pid;<br>
+        &nbsp;&nbsp;int arrival_time;<br>
+        &nbsp;&nbsp;int burst_time;<br>
+        &nbsp;&nbsp;int priority;<br>
+        };
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 10 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 3: Manajemen Memori <span class="difficulty medium">Sedang</span></h3>
+      <p>Implementasikan algoritma manajemen memori berikut:</p>
+      <ol>
+        <li>First Fit</li>
+        <li>Best Fit</li>
+        <li>Worst Fit</li>
+        <li>Simulasi page replacement: FIFO, LRU, Optimal</li>
+      </ol>
+      <p><strong>Contoh data:</strong> Memory blocks: [100, 500, 200, 300, 600], Process sizes: [212, 417, 112, 426]</p>
+      <div class="code-area">
+        // Contoh struktur untuk manajemen memori<br>
+        struct MemoryBlock {<br>
+        &nbsp;&nbsp;int size;<br>
+        &nbsp;&nbsp;bool allocated;<br>
+        &nbsp;&nbsp;int process_id;<br>
+        };
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 14 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 4: Sistem File dan I/O <span class="difficulty hard">Sulit</span></h3>
+      <p>Buat implementasi sistem file sederhana dengan fitur-fitur berikut:</p>
+      <ol>
+        <li>Struktur direktori (tree structure)</li>
+        <li>Operasi file: create, delete, read, write</li>
+        <li>Manajemen ruang disk (alokasi kontigu, linked, indexed)</li>
+        <li>Implementasi buffering untuk I/O</li>
+      </ol>
+      <p><strong>Output yang diharapkan:</strong> Program yang dapat membuat, menghapus, membaca, dan menulis file dalam sistem file virtual.</p>
+      <div class="code-area">
+        // Contoh struktur file<br>
+        struct File {<br>
+        &nbsp;&nbsp;char name[50];<br>
+        &nbsp;&nbsp;int size;<br>
+        &nbsp;&nbsp;int block_pointers[10];<br>
+        &nbsp;&nbsp;time_t created;<br>
+        &nbsp;&nbsp;time_t modified;<br>
+        };
+      </div>
+      <textarea placeholder="Tulis kode program Anda di sini atau deskripsikan pendekatan yang digunakan..."></textarea>
+      <p class="deadline">⏰ Deadline: 21 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div class="task">
+      <h3>Tugas 5: Deadlock dan Sinkronisasi <span class="difficulty hard">Sulit</span></h3>
+      <p>Implementasikan solusi untuk masalah sinkronisasi dan deadlock:</p>
+      <ol>
+        <li><strong>Masalah:</strong> Producer-Consumer menggunakan semaphore</li>
+        <li><strong>Masalah:</strong> Readers-Writers menggunakan mutex</li>
+        <li><strong>Masalah:</strong> Dining Philosophers menggunakan monitor</li>
+        <li><strong>Deteksi deadlock:</strong> Implementasi algoritma Banker</li>
+      </ol>
+      <p><strong>Persyaratan:</strong> Dokumentasi lengkap, testing, dan penjelasan mengapa solusi tersebut dipilih.</p>
+      <textarea placeholder="Deskripsikan solusi Anda, algoritma yang digunakan, dan implementasinya..."></textarea>
+      <p class="deadline">⏰ Deadline: 30 hari dari sekarang</p>
+      <button type="button">Kirim Jawaban</button>
+    </div>
+    
+    <div style="background-color: #3a3a3a; padding: 20px; border-radius: 8px; border-left: 4px solid #555; margin-top: 30px;">
+      <h3 style="color: #ffffff; margin-bottom: 15px;">📝 Petunjuk Pengerjaan</h3>
+      <ul>
+        <li>Gunakan bahasa pemrograman yang Anda kuasai (C, C++, Java, Python, dll.)</li>
+        <li>Berikan komentar yang jelas pada kode program</li>
+        <li>Test program dengan berbagai kasus penggunaan</li>
+        <li>Lampirkan screenshot output jika diperlukan</li>
+        <li>Jelaskan algoritma dan konsep sistem operasi yang digunakan</li>
+      </ul>
+      <p style="margin-top: 15px; font-weight: bold; color: #e0e0e0;">Setelah menyelesaikan tugas, lanjutkan ke halaman kuis untuk menguji pengetahuan Anda lebih lanjut!</p>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 Gelen </p>
+  </footer>
+</body>
+</html>

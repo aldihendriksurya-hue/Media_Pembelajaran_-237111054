@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tujuan - Sistem Operasi</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #1a1a1a; /* Dark gray background */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.05),
+          rgba(255,255,255,0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+      color: #e0e0e0; /* Light gray text */
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      animation: slideDown 1s ease-out;
+      border-bottom: 2px solid #333;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #333; /* Dark gray */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+      border: 1px solid #555;
+      transition: all 0.3s ease;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 0;
+      background-color: #2d2d2d; /* Dark card background */
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+      border: 1px solid #444;
+    }
+
+    h1, h2 {
+      color: #ffffff; /* White headings */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #cccccc; /* Light gray text */
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000000; /* Black footer */
+      color: #fff;
+      animation: slideUp 1s ease-out;
+      border-top: 1px solid #333;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #b0b0b0; /* Light gray hover */
+    }
+
+    nav .cta:hover {
+      background-color: #555;
+      transform: scale(1.05);
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya khusus untuk halaman tujuan */
+    .tujuan-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tujuan-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #444;
+    }
+
+    .tujuan-card {
+      background-color: #3a3a3a; /* Dark card background */
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      border: 1px solid #555;
+    }
+
+    .tujuan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .tujuan-card h3 {
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+    }
+
+    .tujuan-card ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    .tujuan-card li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 25px;
+      color: #cccccc;
+    }
+
+    .tujuan-card li:before {
+      content: "✓";
+      color: #888; /* Gray checkmark */
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .learning-outcomes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .outcome-card {
+      background: linear-gradient(135deg, #444, #2a2a2a); /* Dark gradient */
+      color: #e0e0e0;
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      border: 1px solid #555;
+    }
+
+    .outcome-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .outcome-card h4 {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .outcome-card p {
+      font-size: 0.95em;
+      line-height: 1.5;
+      color: #cccccc;
+    }
+
+    .icon {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      color: #888;
+    }
+
+    .competency-levels {
+      display: flex;
+      justify-content: space-between;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .level {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 20px;
+      margin: 10px;
+      background-color: #3a3a3a;
+      border-radius: 8px;
+      border-left: 4px solid #666; /* Gray accent */
+      border: 1px solid #555;
+    }
+
+    .level h4 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .level p {
+      color: #cccccc;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: #333;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.3s;
+      border: 1px solid #555;
+    }
+
+    .nav-button:hover {
+      background-color: #555;
+      transform: scale(1.05);
+    }
+
+    .motivational-quote {
+      text-align: center;
+      font-style: italic;
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #3a3a3a;
+      border-radius: 8px;
+      border-left: 4px solid #666;
+      color: #cccccc;
+      border: 1px solid #555;
+    }
+
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .importance-item {
+      background-color: #3a3a3a;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #555;
+    }
+
+    .importance-item h4 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .importance-item p {
+      color: #cccccc;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      .competency-levels {
+        flex-direction: column;
+      }
+      
+      .learning-outcomes {
+        grid-template-columns: 1fr;
+      }
+      
+      header {
+        padding: 15px 20px;
+      }
+      
+      section {
+        padding: 20px;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Sistem Operasi</div>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="materi.html" class="cta">Pelajari Materi</a>
+    </nav>
+  </header>
+
+  <section>
+    <div class="tujuan-container">
+      <div class="tujuan-header">
+        <h1>Tujuan Pembelajaran Sistem Operasi</h1>
+        <p>Memahami tujuan dan kompetensi yang akan dicapai setelah mempelajari sistem operasi</p>
+      </div>
+
+      <div class="motivational-quote">
+        <p>"Sistem operasi adalah jiwa dari komputer - tanpa sistem operasi, perangkat keras hanyalah mesin tak berguna."</p>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Tujuan Umum Pembelajaran</h2>
+        <p>Setelah menyelesaikan pembelajaran ini, peserta didik diharapkan mampu memahami konsep dasar sistem operasi, fungsi-fungsinya dalam mengelola sumber daya komputer, serta prinsip-prinsip desain dan implementasi sistem operasi modern.</p>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Tujuan Khusus Pembelajaran</h2>
+        <p>Setelah mempelajari materi sistem operasi, peserta didik mampu:</p>
+        <ul>
+          <li>Memahami konsep dasar dan arsitektur sistem operasi</li>
+          <li>Menjelaskan fungsi dan komponen utama sistem operasi</li>
+          <li>Memahami mekanisme manajemen proses dan penjadwalan CPU</li>
+          <li>Memahami teknik manajemen memori dan virtual memory</li>
+          <li>Menjelaskan sistem file dan manajemen penyimpanan</li>
+          <li>Memahami konsep keamanan dan proteksi dalam sistem operasi</li>
+          <li>Membedakan berbagai jenis sistem operasi dan karakteristiknya</li>
+          <li>Menganalisis masalah dan solusi dalam desain sistem operasi</li>
+        </ul>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Kompetensi yang Akan Dicapai</h2>
+        <div class="competency-levels">
+          <div class="level">
+            <h4>Pengetahuan (Knowledge)</h4>
+            <p>Memahami teori, konsep, dan komponen sistem operasi</p>
+          </div>
+          <div class="level">
+            <h4>Pemahaman (Comprehension)</h4>
+            <p>Mampu menjelaskan fungsi dan mekanisme sistem operasi</p>
+          </div>
+          <div class="level">
+            <h4>Aplikasi (Application)</h4>
+            <p>Mampu menganalisis dan memecahkan masalah sistem operasi</p>
+          </div>
+          <div class="level">
+            <h4>Analisis (Analysis)</h4>
+            <p>Mampu menganalisis kinerja dan optimasi sistem operasi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Hasil Pembelajaran (Learning Outcomes)</h2>
+        <div class="learning-outcomes">
+          <div class="outcome-card">
+            <div class="icon">⚙️</div>
+            <h4>Pemahaman Arsitektur</h4>
+            <p>Memahami arsitektur sistem operasi dan komponen-komponennya</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">🔄</div>
+            <h4>Manajemen Proses</h4>
+            <p>Mampu menjelaskan mekanisme manajemen proses dan thread</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">💾</div>
+            <h4>Manajemen Memori</h4>
+            <p>Memahami teknik alokasi memori dan virtual memory</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">📁</div>
+            <h4>Sistem File</h4>
+            <p>Mampu menjelaskan organisasi dan manajemen sistem file</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Pentingnya Memahami Sistem Operasi</h2>
+        <div class="importance-grid">
+          <div class="importance-item">
+            <h4>Dasar Komputasi</h4>
+            <p>Pemahaman sistem operasi merupakan fondasi ilmu komputer</p>
+          </div>
+          <div class="importance-item">
+            <h4>Optimasi Sistem</h4>
+            <p>Membantu mengoptimalkan kinerja komputer dan aplikasi</p>
+          </div>
+          <div class="importance-item">
+            <h4>Pemecahan Masalah</h4>
+            <p>Membantu memecahkan masalah sistem dan performa</p>
+          </div>
+          <div class="importance-item">
+            <h4>Pengembangan Software</h4>
+            <p>Essential untuk pengembangan aplikasi yang efisien</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Penerapan dalam Dunia Nyata</h2>
+        <p>Pemahaman sistem operasi akan membantu dalam:</p>
+        <ul>
+          <li>Administrasi sistem dan jaringan komputer</li>
+          <li>Pengembangan aplikasi sistem dan driver perangkat</li>
+          <li>Optimasi performa server dan sistem enterprise</li>
+          <li>Keamanan informasi dan proteksi sistem</li>
+          <li>Virtualisasi dan cloud computing</li>
+          <li>Pengembangan sistem embedded dan IoT</li>
+          <li>Pemecahan masalah teknis pada berbagai platform</li>
+          <li>Research dan pengembangan teknologi sistem baru</li>
+        </ul>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Indikator Keberhasilan</h2>
+        <p>Peserta didik dinyatakan berhasil mencapai tujuan pembelajaran jika mampu:</p>
+        <ul>
+          <li>Menjelaskan fungsi dan komponen utama sistem operasi</li>
+          <li>Membedakan berbagai jenis sistem operasi dan karakteristiknya</li>
+          <li>Menjelaskan mekanisme manajemen proses dan memori</li>
+          <li>Memahami konsep sistem file dan manajemen I/O</li>
+          <li>Menganalisis masalah keamanan dan proteksi sistem</li>
+          <li>Menyelesaikan studi kasus masalah sistem operasi</li>
+          <li>Menyelesaikan tugas dan kuis dengan nilai minimal 75%</li>
+        </ul>
+      </div>
+
+      <div class="navigation-buttons">
+        <a href="home.html" class="nav-button">← Sebelumnya: Home</a>
+        <a href="materi.html" class="nav-button">Selanjutnya: Materi →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Gelen </p>
+  </footer>
+</body>
+</html>

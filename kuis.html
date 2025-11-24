@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Sistem Operasi</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #1a1a1a; /* Dark background */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.05),
+          rgba(255,255,255,0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+      color: #e0e0e0; /* Light text for dark background */
+    }
+
+    header {
+      background-color: #000000; /* Hitam */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2d2d2d; /* Dark gray */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+      border: 1px solid #444;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px;
+      background-color: #2d2d2d; /* Dark gray */
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h1, h2 {
+      color: #ffffff; /* White for headings */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #e0e0e0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #000000;
+      color: #aaa;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #aaa;
+    }
+
+    nav .cta:hover {
+      background-color: #3a3a3a;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Quiz Styles */
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .quiz-progress {
+      height: 10px;
+      background-color: #444;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background-color: #555;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .question-container {
+      margin-bottom: 30px;
+    }
+
+    .question-number {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .options-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .option {
+      background-color: #3a3a3a;
+      border: 2px solid #555;
+      border-radius: 8px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #e0e0e0;
+    }
+
+    .option:hover {
+      background-color: #444;
+      border-color: #777;
+    }
+
+    .option.selected {
+      background-color: #555;
+      color: white;
+      border-color: #777;
+    }
+
+    .option.correct {
+      background-color: #4CAF50;
+      color: white;
+      border-color: #4CAF50;
+    }
+
+    .option.incorrect {
+      background-color: #F44336;
+      color: white;
+      border-color: #F44336;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .quiz-btn {
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .quiz-btn:hover {
+      background-color: #555;
+    }
+
+    .quiz-btn:disabled {
+      background-color: #333;
+      cursor: not-allowed;
+      color: #777;
+    }
+
+    .quiz-btn.next {
+      background-color: #3a3a3a;
+      border: 1px solid #555;
+    }
+
+    .quiz-btn.next:hover {
+      background-color: #444;
+    }
+
+    .result-container {
+      text-align: center;
+      padding: 30px;
+      display: none;
+    }
+
+    .result-score {
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #aaa;
+      margin: 20px 0;
+    }
+
+    .result-message {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      color: #e0e0e0;
+    }
+
+    .restart-btn {
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .restart-btn:hover {
+      background-color: #555;
+    }
+
+    .welcome-section {
+      text-align: center;
+      padding: 30px;
+      background-color: #3a3a3a;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      border-left: 4px solid #555;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #444 0%, #555 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      border: 1px solid #666;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(135deg, #555 0%, #666 100%);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .quiz-controls {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .quiz-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+  <header>
+    <nav>
+      <div class="logo">Sistem Operasi</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="materi.html" class="cta">Pelajari Materi</a>
+    </nav>
+  </header>
+
+  <section id="kuis">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <h1>Kuis Sistem Operasi</h1>
+        <p>Uji pengetahuan Anda tentang Sistem Operasi dengan kuis interaktif ini!</p>
+      </div>
+      
+      <!-- Welcome Section -->
+      <div class="welcome-section" id="welcome-section">
+        <h2>Selamat Datang di Kuis Sistem Operasi!</h2>
+        <p>Kuis ini terdiri dari 10 pertanyaan pilihan ganda tentang konsep dasar Sistem Operasi.</p>
+        <p><strong>Instruksi:</strong></p>
+        <ul style="text-align: left; display: inline-block; margin: 15px 0; color: #e0e0e0;">
+          <li>Pilih jawaban yang paling tepat untuk setiap pertanyaan</li>
+          <li>Gunakan tombol "Sebelumnya" dan "Selanjutnya" untuk navigasi</li>
+          <li>Anda dapat mengubah jawaban kapan saja sebelum melihat hasil</li>
+          <li>Nilai akan ditampilkan di akhir kuis</li>
+        </ul>
+        <button class="start-btn" id="start-btn">Mulai Kuis Sekarang!</button>
+      </div>
+      
+      <!-- Quiz Content (Initially Hidden) -->
+      <div id="quiz-content" style="display: none;">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="question-container" id="question-container">
+          <div class="question-number" id="question-number">Pertanyaan 1 dari 10</div>
+          <div class="question-text" id="question-text">Apa fungsi utama dari sistem operasi?</div>
+          <div class="options-container" id="options-container">
+            <div class="option" data-index="0">Mengelola perangkat keras komputer</div>
+            <div class="option" data-index="1">Menyediakan antarmuka pengguna</div>
+            <div class="option" data-index="2">Mengelola sumber daya sistem</div>
+            <div class="option" data-index="3">Semua jawaban benar</div>
+          </div>
+        </div>
+        
+        <div class="quiz-controls">
+          <button class="quiz-btn prev" id="prev-btn" disabled>Sebelumnya</button>
+          <button class="quiz-btn next" id="next-btn">Selanjutnya</button>
+        </div>
+      </div>
+      
+      <!-- Results Section -->
+      <div class="result-container" id="result-container">
+        <h2>Hasil Kuis Anda</h2>
+        <div class="result-score" id="result-score">0/10</div>
+        <div class="result-message" id="result-message"></div>
+        <button class="restart-btn" id="restart-btn">Mulai Kuis Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Safehuk Frit</p>
+  </footer>
+
+  <script>
+    // Data kuis Sistem Operasi
+    const quizData = [
+      {
+        question: "Apa fungsi utama dari sistem operasi?",
+        options: [
+          "Mengelola perangkat keras komputer",
+          "Menyediakan antarmuka pengguna",
+          "Mengelola sumber daya sistem",
+          "Semua jawaban benar"
+        ],
+        correct: 3
+      },
+      {
+        question: "Apa yang dimaksud dengan kernel dalam sistem operasi?",
+        options: [
+          "Bagian terluar dari sistem operasi",
+          "Inti dari sistem operasi yang berjalan di mode kernel",
+          "Program untuk mengelola file",
+          "Antarmuka grafis sistem operasi"
+        ],
+        correct: 1
+      },
+      {
+        question: "Apa perbedaan utama antara proses dan thread?",
+        options: [
+          "Proses lebih cepat daripada thread",
+          "Thread berbagi memori dengan proses induknya",
+          "Proses tidak dapat membuat thread",
+          "Thread membutuhkan lebih banyak memori daripada proses"
+        ],
+        correct: 1
+      },
+      {
+        question: "Algoritma penjadwalan mana yang memberikan prioritas pada proses dengan burst time terpendek?",
+        options: [
+          "First-Come, First-Served (FCFS)",
+          "Round Robin (RR)",
+          "Shortest Job First (SJF)",
+          "Priority Scheduling"
+        ],
+        correct: 2
+      },
+      {
+        question: "Apa yang terjadi saat deadlock dalam sistem operasi?",
+        options: [
+          "Sistem berjalan sangat lambat",
+          "Beberapa proses saling menunggu sumber daya yang tidak pernah tersedia",
+          "Memory penuh",
+          "CPU overheating"
+        ],
+        correct: 1
+      },
+      {
+        question: "Apa tujuan dari virtual memory?",
+        options: [
+          "Mempercepat akses ke hard disk",
+          "Memberikan ilusi memiliki lebih banyak RAM daripada yang sebenarnya tersedia",
+          "Menggantikan RAM fisik sepenuhnya",
+          "Meningkatkan keamanan sistem"
+        ],
+        correct: 1
+      },
+      {
+        question: "Manakah dari berikut ini BUKAN jenis sistem file?",
+        options: [
+          "NTFS",
+          "FAT32",
+          "EXT4",
+          "TCP/IP"
+        ],
+        correct: 3
+      },
+      {
+        question: "Apa yang dimaksud dengan system call?",
+        options: [
+          "Panggilan telepon ke support sistem",
+          "Mekanisme bagi aplikasi untuk meminta layanan dari kernel",
+          "Program untuk memanggil sistem operasi lain",
+          "Fitur keamanan dalam sistem operasi"
+        ],
+        correct: 1
+      },
+      {
+        question: "Manakah dari berikut ini adalah contoh sistem operasi real-time?",
+        options: [
+          "Windows 10",
+          "macOS",
+          "VxWorks",
+          "Ubuntu"
+        ],
+        correct: 2
+      },
+      {
+        question: "Apa fungsi dari page replacement algorithm?",
+        options: [
+          "Mengganti halaman web yang rusak",
+          "Memilih halaman memori untuk dikeluarkan ketika memori penuh",
+          "Mengganti sistem operasi yang rusak",
+          "Memperbaiki error pada halaman sistem"
+        ],
+        correct: 1
+      }
+    ];
+
+    // Variabel kuis
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    // Elemen DOM
+    const welcomeSection = document.getElementById('welcome-section');
+    const startBtn = document.getElementById('start-btn');
+    const quizContent = document.getElementById('quiz-content');
+    const questionNumberEl = document.getElementById('question-number');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainerEl = document.getElementById('options-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const resultContainer = document.getElementById('result-container');
+    const resultScore = document.getElementById('result-score');
+    const resultMessage = document.getElementById('result-message');
+    const restartBtn = document.getElementById('restart-btn');
+
+    // Fungsi untuk memulai kuis
+    function startQuiz() {
+      welcomeSection.style.display = 'none';
+      quizContent.style.display = 'block';
+      loadQuestion();
+    }
+
+    // Fungsi untuk memuat pertanyaan
+    function loadQuestion() {
+      const currentQuizData = quizData[currentQuestion];
+      
+      // Update nomor pertanyaan
+      questionNumberEl.textContent = `Pertanyaan ${currentQuestion + 1} dari ${quizData.length}`;
+      
+      // Update teks pertanyaan
+      questionTextEl.textContent = currentQuizData.question;
+      
+      // Update opsi jawaban
+      optionsContainerEl.innerHTML = '';
+      currentQuizData.options.forEach((option, index) => {
+        const optionElement = document.createElement('div');
+        optionElement.classList.add('option');
+        optionElement.textContent = option;
+        optionElement.setAttribute('data-index', index);
+        
+        // Tandai jawaban yang sudah dipilih sebelumnya
+        if (userAnswers[currentQuestion] === index) {
+          optionElement.classList.add('selected');
+        }
+        
+        optionElement.addEventListener('click', selectOption);
+        optionsContainerEl.appendChild(optionElement);
+      });
+      
+      // Update status tombol
+      prevBtn.disabled = currentQuestion === 0;
+      
+      // Update progress bar
+      progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    }
+
+    // Fungsi untuk memilih opsi
+    function selectOption(e) {
+      const selectedOption = e.target;
+      const selectedIndex = parseInt(selectedOption.getAttribute('data-index'));
+      
+      // Hapus pilihan sebelumnya
+      const options = optionsContainerEl.querySelectorAll('.option');
+      options.forEach(option => {
+        option.classList.remove('selected');
+      });
+      
+      // Tandai pilihan baru
+      selectedOption.classList.add('selected');
+      
+      // Simpan jawaban pengguna
+      userAnswers[currentQuestion] = selectedIndex;
+      
+      // Aktifkan tombol selanjutnya jika belum diaktifkan
+      if (currentQuestion === quizData.length - 1) {
+        nextBtn.textContent = 'Lihat Hasil';
+      }
+    }
+
+    // Fungsi untuk menampilkan hasil
+    function showResults() {
+      // Hitung skor
+      score = 0;
+      userAnswers.forEach((answer, index) => {
+        if (answer === quizData[index].correct) {
+          score++;
+        }
+      });
+      
+      // Tampilkan skor
+      resultScore.textContent = `${score}/${quizData.length}`;
+      
+      // Tampilkan pesan berdasarkan skor
+      if (score === quizData.length) {
+        resultMessage.textContent = "Luar biasa! Anda benar-benar menguasai Sistem Operasi! 🎉";
+      } else if (score >= quizData.length * 0.7) {
+        resultMessage.textContent = "Bagus! Pengetahuan Anda tentang Sistem Operasi cukup baik. 👍";
+      } else if (score >= quizData.length * 0.5) {
+        resultMessage.textContent = "Cukup baik, tetapi masih ada ruang untuk meningkatkan pengetahuan Anda tentang Sistem Operasi. 💪";
+      } else {
+        resultMessage.textContent = "Anda perlu mempelajari lebih lanjut tentang Sistem Operasi. Jangan menyerah! 📚";
+      }
+      
+      // Sembunyikan kontainer pertanyaan dan tampilkan hasil
+      quizContent.style.display = 'none';
+      resultContainer.style.display = 'block';
+    }
+
+    // Fungsi untuk mengulang kuis
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      userAnswers.fill(null);
+      
+      // Reset tampilan
+      resultContainer.style.display = 'none';
+      welcomeSection.style.display = 'block';
+      nextBtn.textContent = 'Selanjutnya';
+    }
+
+    // Event listener untuk tombol mulai
+    startBtn.addEventListener('click', startQuiz);
+
+    // Event listener untuk tombol navigasi
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener('click', restartQuiz);
+  </script>
+</body>
+</html>
